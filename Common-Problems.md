@@ -35,7 +35,8 @@ Ores:
     id: EMERALD
     buy-price: 150.0
     sell-price: 50.0 # This line is required if you want the item to be sold
-```
+```  
+You can see more about this here: [Configurating the Plugin](https://github.com/pablo67340/GUIShop/wiki/Configurating-the-plugin)
 
 ## Non-OPs see a blank shop GUI
 
