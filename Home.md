@@ -29,7 +29,7 @@ Welcome to the official GUIShop documentation. This wiki covers everything you n
 ## Quick Links
 
 - [GitHub Repository](https://github.com/pablo67340/GUIShop)
-- [Discord Support](https://discord.gg/XQb2Y2jBCa)
+- [Discord Support](https://discord.gg/wm6zMzdBwf)
 - [SpigotMC Page](https://www.spigotmc.org/resources/guishop.2451/)
 
 ## Version Compatibility
