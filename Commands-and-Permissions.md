@@ -10,6 +10,17 @@ This page documents all commands and permissions available in GUIShop.
 | `/sell` | - | Open the sell GUI | `guishop.sell` |
 | `/value` | `/val`, `/gvalue` | Check item buy/sell values | `guishop.value` |
 
+### Economy Commands (Internal Economy Only)
+
+When using GUIShop's internal economy (enabled in `economy.yml`):
+
+| Command | Aliases | Description | Permission |
+|---------|---------|-------------|------------|
+| `/bal` | `/balance`, `/money` | Check your balance | `guishop.economy.balance` |
+| `/bal <player>` | - | Check another player's balance | `guishop.economy.balance.others` |
+| `/pay <player> <amount>` | - | Send money to a player | `guishop.economy.pay` |
+| `/togglepay` | - | Toggle payment notifications | `guishop.economy.pay` |
+
 ## Admin Commands
 
 All admin commands use the base command `/guishop` (alias: `/gs`).
@@ -25,29 +36,72 @@ All admin commands use the base command `/guishop` (alias: `/gs`).
 
 | Command | Description | Permission |
 |---------|-------------|------------|
-| `/gs edit` | Enter creator mode (opens menu) | `guishop.creator` |
-| `/gs edit <shop>` | Edit a specific shop | `guishop.creator` |
+| `/gs edit` | Enter creator mode for the main menu | `guishop.creator` |
+| `/gs edit menu` | Enter creator mode for the main menu | `guishop.creator` |
+| `/gs edit transaction` | Edit the transaction GUI layout | `guishop.creator` |
+| `/gs edit <shop>` | Enter creator mode for a specific shop | `guishop.creator` |
 | `/gs edit <shop> <page>` | Edit a specific page of a shop | `guishop.creator` |
 
-### Item Configuration Commands
+**Editor Modes:**
 
-These commands modify the item you are holding:
+| Mode | Command | Description |
+|------|---------|-------------|
+| **Menu Editor** | `/gs edit` or `/gs edit menu` | Edit the main shop menu |
+| **Shop Editor** | `/gs edit <shopname>` | Edit a specific shop |
+| **Transaction Editor** | `/gs edit transaction` | Edit the buy/sell transaction GUI |
+
+**How the In-Game Editor Works:**
+1. Enter creator mode with `/gs edit` or `/gs edit <shop>`
+2. **Left-click** to drag and drop items to rearrange layout
+3. **Right-click** or **Shift+click** any item to open the Item Editor GUI
+4. Click on any setting in the editor to modify it
+5. Changes save automatically when you close the inventory
+
+See [In-Game Item Editor](In-Game-Item-Editor) for detailed documentation.
+
+### Economy Admin Commands
 
 | Command | Description | Permission |
 |---------|-------------|------------|
-| `/gs buyprice <price>` | Set buy price (use `false` to disable buying) | `guishop.admin` |
-| `/gs sellprice <price>` | Set sell price (use `false` to disable selling) | `guishop.admin` |
-| `/gs shopname <name>` | Set display name in shop | `guishop.admin` |
-| `/gs buyname <name>` | Set name on purchased item | `guishop.admin` |
-| `/gs enchant <enchant:level>` | Add enchantment | `guishop.admin` |
-| `/gs addlore <text>` | Add a lore line | `guishop.admin` |
-| `/gs setslot <slot>` | Set slot position | `guishop.admin` |
+| `/gs eco give <player> <amount>` | Give money to a player | `guishop.admin` |
+| `/gs eco take <player> <amount>` | Take money from a player | `guishop.admin` |
+| `/gs eco set <player> <amount>` | Set a player's balance | `guishop.admin` |
+| `/gs eco balance <player>` | Check a player's balance | `guishop.admin` |
+| `/gs eco reset <player>` | Reset to starting balance | `guishop.admin` |
+
+**Amount Abbreviations:** All economy commands support abbreviated amounts:
+- `1k` = 1,000
+- `1.5m` = 1,500,000
+- `1b` = 1,000,000,000
+- `1t` = 1,000,000,000,000
+
+See [Internal Economy](Internal-Economy) for full documentation.
 
 ### Utility Commands
 
 | Command | Description | Permission |
 |---------|-------------|------------|
 | `/gs parsemob <type>` | Validate a mob type for spawners | `guishop.admin` |
+| `/gs iteminfo` | Display comprehensive info about held item | `guishop.admin` |
+
+#### Item Info Command
+
+The `/gs iteminfo` command displays detailed information about the item you're holding:
+
+- **Material and Item Type** - Base material and GUIShop item type
+- **Display Name** - Custom name if set
+- **Lore** - All lore lines
+- **Enchantments** - Listed in config-ready format (e.g., `SHARPNESS:5`)
+- **Potion Info** - Type, duration, amplifier in config-ready format
+- **Firework Info** - Flight duration, explosions in config-ready format
+- **PDC Data** - All Persistent Data Container values
+- **NBT Data** - Custom NBT tags
+
+This is extremely useful for:
+- Debugging item configurations
+- Getting the exact format needed for `shops.yml`
+- Verifying enchantments and potion effects
+- Checking PDC data stored on items
 
 ## Permissions
 
