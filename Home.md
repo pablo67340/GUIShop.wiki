@@ -39,7 +39,7 @@ Welcome to the official GUIShop documentation. This wiki covers everything you n
 
 GUIShop is compatible with:
 - Minecraft 1.13 through 1.21.11
-- Paper, Spigot, and forks
+- Paper, Spigot, Folia, Bukkit and forks
 - Java 17+
 
 ## Dependencies
