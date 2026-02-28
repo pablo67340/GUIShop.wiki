@@ -1,6 +1,6 @@
 # GUIShop Wiki
 
-**Current Version:** 9.3.9
+**Current Version:** 9.4.2
 
 Welcome to the official GUIShop documentation. This wiki covers everything you need to know about setting up, configuring, and extending GUIShop for your Minecraft server.
 
